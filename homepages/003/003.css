@@ -1,0 +1,191 @@
+/* GRAPHIC HAVOC — Homepage 003
+   Typography: BUDIES OG (made by GRAPHIC HAVOC). Maximums match the 2056px artboard
+   and are reached at 2056px; sizes scale fluidly below that, with phone minimums.
+   --rem-delta (defined in css/styles.css) keeps text respecting the browser's text size. */
+
+@font-face {
+  font-family: "BUDIES OG";
+  src: url("fonts/budies-og.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+html.homepage-variant--003 body { background: var(--c3); }
+
+.home-003 {
+  background: var(--c3);
+  color: var(--c2);
+  font-family: "BUDIES OG", "Public Sans", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  hyphens: none;
+}
+
+/* Nav tab: 003 wordmark */
+.home-003 .brand-tab__mark {
+  width: clamp(120px, 7.8vw, 160px);
+  aspect-ratio: 1896 / 210.4;
+  -webkit-mask: url("../../assets/GRAPHIC-HAVOC_wordmark_003.svg") center / contain no-repeat;
+  mask: url("../../assets/GRAPHIC-HAVOC_wordmark_003.svg") center / contain no-repeat;
+}
+
+/* Copy */
+.h3-copy {
+  padding: clamp(68px, 5.35vw, 110px) var(--s3) var(--s3);
+  font-size: clamp(calc(28px + 1rem - 16px), calc(4.8638vw + 1rem - 16px), calc(100px + 1rem - 16px));
+  line-height: clamp(calc(34px + 1rem - 16px), calc(5.8366vw + 1rem - 16px), calc(120px + 1rem - 16px));
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+/* Paragraphs flow as one continuous block of copy, with no forced breaks between them. */
+.h3-copy p {
+  display: inline;
+  margin: 0;
+}
+
+
+.h3-runin {
+  font-size: clamp(calc(20px + 1rem - 16px), calc(2.9183vw + 1rem - 16px), calc(60px + 1rem - 16px));
+  line-height: 1;
+}
+
+/* Cursor zoom (003.js): words become inline-blocks only while the effect is active */
+.h3-copy.is-zoom .h3-w {
+  display: inline-block;
+  transform-origin: 50% 58%;
+}
+
+/* Contact */
+.h3-contact {
+  padding: 0 var(--s3) var(--s3);
+}
+
+.h3-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 680fr) minmax(0, 1127fr);
+  column-gap: clamp(24px, 4.33vw, 89px);
+  align-items: end;
+}
+
+.h3-contact__title {
+  margin: 0;
+  font-size: clamp(calc(30px + 1rem - 16px), calc(3.8911vw + 1rem - 16px), calc(80px + 1rem - 16px));
+  line-height: clamp(calc(34px + 1rem - 16px), calc(4.6693vw + 1rem - 16px), calc(96px + 1rem - 16px));
+  font-weight: 400;
+}
+
+.h3-contact__link {
+  color: var(--c1);
+  text-decoration: none;
+  transition: color 200ms ease-in-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .h3-contact__link:hover { color: var(--c2); }
+}
+.h3-contact__link:focus-visible { color: var(--c2); }
+
+.home-003 .contact-form {
+  grid-column: auto;
+  grid-template-columns: minmax(0, 399fr) minmax(0, 688fr);
+  column-gap: var(--s2);
+  font-family: inherit;
+}
+
+.home-003 .contact-form__fields { grid-column: 1; }
+.home-003 .contact-form__message { grid-column: 2; min-height: 0; }
+.home-003 .contact-form__success { grid-column: 1 / -1; }
+
+.home-003 .contact-form input,
+.home-003 .contact-form textarea,
+.home-003 .contact-form button,
+.home-003 .contact-form__state,
+.home-003 .contact-form__success {
+  font-family: inherit;
+  font-weight: 400;
+}
+
+.home-003 .contact-form input {
+  font-size: clamp(calc(16px + 1rem - 16px), calc(1.1673vw + 1rem - 16px), calc(24px + 1rem - 16px));
+  line-height: 1.2;
+  color: var(--c3);
+}
+
+.home-003 .contact-form textarea {
+  font-size: clamp(calc(18px + 1rem - 16px), calc(1.5564vw + 1rem - 16px), calc(32px + 1rem - 16px));
+  line-height: 1.2;
+  color: var(--c3);
+}
+
+.home-003 .contact-form input::placeholder,
+.home-003 .contact-form textarea::placeholder {
+  color: var(--c3);
+  opacity: 1;
+}
+
+.home-003 .contact-form__submit,
+.home-003 .contact-form__state {
+  font-size: clamp(calc(16px + 1rem - 16px), calc(1.1673vw + 1rem - 16px), calc(24px + 1rem - 16px));
+  line-height: 1.2;
+}
+
+.home-003 .contact-form__success {
+  font-size: clamp(calc(18px + 1rem - 16px), calc(1.5564vw + 1rem - 16px), calc(32px + 1rem - 16px));
+  line-height: 1.2;
+}
+
+.home-003 .contact-form.is-validation-error .contact-form__submit::before {
+  font-size: clamp(calc(16px + 1rem - 16px), calc(1.1673vw + 1rem - 16px), calc(24px + 1rem - 16px));
+}
+
+.home-003 .contact-form.is-validation-error input::placeholder,
+.home-003 .contact-form.is-validation-error textarea::placeholder {
+  color: transparent;
+}
+
+/* Field shapes (rounded, per the 003 design) */
+.home-003 .contact-form__fields,
+.home-003 .contact-form__message { gap: var(--s2); }
+
+.home-003 .contact-form input,
+.home-003 .contact-form__submit {
+  height: clamp(36px, 1.945vw, 40px);
+  min-height: 0;
+  border-radius: 999px;
+  padding: 0 clamp(16px, 1.362vw, 28px);
+}
+
+.home-003 .contact-form textarea,
+.home-003 .contact-form__state,
+.home-003 .contact-form__success {
+  border-radius: clamp(16px, 1.362vw, 28px);
+  padding: clamp(20px, 1.945vw, 40px);
+}
+
+.home-003 .contact-form textarea { min-height: 0; }
+
+/* Footer wordmark */
+.h3-wordmark {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 1896 / 210.4;
+  margin-top: var(--s3);
+  background-color: var(--c2);
+  -webkit-mask: url("../../assets/GRAPHIC-HAVOC_wordmark_003.svg") left bottom / contain no-repeat;
+  mask: url("../../assets/GRAPHIC-HAVOC_wordmark_003.svg") left bottom / contain no-repeat;
+}
+
+/* Narrower layouts: heading above the form, then fully stacked on phones */
+@media (max-width: 1100px) {
+  .h3-contact__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s3); }
+}
+
+@media (max-width: 700px) {
+  .home-003 .contact-form { grid-template-columns: minmax(0, 1fr); row-gap: var(--s1); }
+  .home-003 .contact-form__fields,
+  .home-003 .contact-form__message { grid-column: 1; }
+  .home-003 .contact-form__message { min-height: 248px; }
+  .home-003 .contact-form input,
+  .home-003 .contact-form__submit { height: 44px; }
+}

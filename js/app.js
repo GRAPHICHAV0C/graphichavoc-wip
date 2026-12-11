@@ -8,12 +8,15 @@
    * are ready for normal use. The random-selection system remains intact below
    * and can be restored by changing this single value to true.
    */
-  const RANDOM_HOMEPAGE_ENABLED = false;
+  const RANDOM_HOMEPAGE_ENABLED = true;
+  /* Homepages in the random rotation. 002 (map) is held out until it is finished;
+     it still loads with ?homepage=002. Add "002" here when it is ready. */
+  const RANDOM_POOL = ["001", "003"];
   const DEFAULT_HOMEPAGE = "001";
   const HOMEPAGE_FILES = {
     "001": "homepages/001.html",
     "002": "homepages/002/index.html",
-    "003": "homepages/003.html"
+    "003": "homepages/003/index.html"
   };
   const LAST_HOMEPAGE_STORAGE_KEY = "graphichavoc:last-homepage";
   const app = document.getElementById("app");
@@ -322,7 +325,7 @@
   }
 
   function chooseRandomHomepageFile() {
-    const files = Object.values(HOMEPAGE_FILES);
+    const files = RANDOM_POOL.map((id) => HOMEPAGE_FILES[id]).filter(Boolean);
     if (files.length <= 1) return files[0];
 
     let previous = null;
